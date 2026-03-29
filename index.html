@@ -1,1 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ROBLOX - Joue, Crée, Partage</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <style>
+    :root {
+      --roblox-red: #FF0000;
+      --roblox-blue: #00A2FF;
+      --dark-bg: #0F0F0F;
+      --card-bg: #1F1F1F;
+    }
 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0F0F0F 0%, #1A1A1A 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER / NAV BAR */
+    header {
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 3px solid var(--roblox-blue);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--roblox-red);
+      letter-spacing: -2px;
+      text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--roblox-blue);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: -6px;
+      left: 0;
+      background: var(--roblox-blue);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-bar {
+      background: #2A2A2A;
+      border: none;
+      padding: 12px 20px;
+      width: 320px;
+      border-radius: 50px;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .search-bar:focus {
+      outline: none;
+      width: 380px;
+      background: #333;
+      box-shadow: 0 0 0 3px rgba(0, 162, 255, 0.4);
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid var(--roblox-blue);
+      object-fit: cover;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1611996575749-79a3ae2c8d62?q=80&w=2070') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-content h1 {
+      font-size: 4.8rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 30px rgba(0, 162, 255, 0.8);
+    }
+
+    .hero-content p {
+      font-size: 1.6rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+
+    .btn {
+      padding: 16px 40px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s;
+      text-transform: uppercase;
+    }
+
+    .btn-play {
+      background: var(--roblox-red);
+      color: white;
+    }
+
+    .btn-play:hover {
+      background: #ff3333;
+      transform: scale(1.08);
+      box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
+    }
+
+    /* SECTION JEUX */
+    .section {
+      padding: 100px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      margin-bottom: 50px;
+      text-align: center;
+      color: var(--roblox-blue);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .game-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 40px rgba(0, 162, 255, 0.3);
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .game-info {
+      padding: 20px;
+    }
+
+    .game-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .play-btn {
+      background: var(--roblox-blue);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      margin-top: 15px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+    }
+
+    .play-btn:hover {
+      background: #00c2ff;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0A0A0A;
+      padding: 80px 5% 40px;
+      text-align: center;
+      border-top: 1px solid #333;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--roblox-blue);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="logo">ROBLOX</div>
+      
+      <div class="nav-links">
+        <a href="#">Accueil</a>
+        <a href="#">Jeux</a>
+        <a href="#">Créer</a>
+        <a href="#">Communauté</a>
+        <a href="#">Boutique</a>
+      </div>
+
+      <div class="nav-right">
+        <input type="text" class="search-bar" placeholder="🔎 Rechercher des jeux, expériences..." />
+        <i class="fas fa-bell" style="font-size: 1.6rem; cursor: pointer;"></i>
+        <img src="https://i.pravatar.cc/150?img=68" alt="Avatar" class="avatar">
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>BIENVENUE SUR ROBLOX</h1>
+      <p>Des millions d’expériences créées par la communauté. Joue, crée et partage avec tes amis !</p>
+      <button class="btn btn-play">JOUER MAINTENANT</button>
+    </div>
+  </section>
+
+  <!-- SECTION JEUX POPULAIRES -->
+  <section class="section">
+    <h2 class="section-title">Jeux Populaires en ce moment</h2>
+    
+    <div class="games-grid">
+      <!-- Jeu 1 -->
+      <div class="game-card">
+        <img src="https://images.unsplash.com/photo-1611996575749-79a3ae2c8d62?q=80&w=800" alt="Adopt Me">
+        <div class="game-info">
+          <h3>Adopt Me!</h3>
+          <p>Adopte des animaux rares et construis ta maison de rêve</p>
+          <button class="play-btn">Jouer</button>
+        </div>
+      </div>
+
+      <!-- Jeu 2 -->
+      <div class="game-card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800" alt="Brookhaven">
+        <div class="game-info">
+          <h3>Brookhaven</h3>
+          <p>Vis ta vie virtuelle dans une ville immense</p>
+          <button class="play-btn">Jouer</button>
+        </div>
+      </div>
+
+      <!-- Jeu 3 -->
+      <div class="game-card">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800" alt="Blade Ball">
+        <div class="game-info">
+          <h3>Blade Ball</h3>
+          <p>Le jeu de balle le plus intense du moment</p>
+          <button class="play-btn">Jouer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">À propos</a>
+      <a href="#">Carrières</a>
+      <a href="#">Blog</a>
+      <a href="#">Support</a>
+      <a href="#">Conditions d'utilisation</a>
+      <a href="#">Confidentialité</a>
+    </div>
+    <p>&copy; 2026 Roblox Corporation. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    // Petit effet sympa sur le bouton "Jouer maintenant"
+    document.querySelector('.btn-play').addEventListener('click', () => {
+      const btn = document.querySelector('.btn-play');
+      btn.textContent = "CHARGEMENT...";
+      setTimeout(() => {
+        alert("🎮 Redirection vers Roblox (simulation) !");
+        btn.textContent = "JOUER MAINTENANT";
+      }, 1500);
+    });
+
+    // Recherche interactive (simulation)
+    const searchInput = document.querySelector('.search-bar');
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === "Enter") {
+        if (searchInput.value.trim() !== "") {
+          alert(`🔍 Recherche de "${searchInput.value}" en cours...`);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
